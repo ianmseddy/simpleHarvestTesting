@@ -26,8 +26,6 @@
 #   for running forest landscape simulations, facilitating testing, calibration,
 #   and further development of SpaDES modules.
 # =============================================================================
-rm(list = ls())  # clears all objects
-gc()             # clears memory
 
 
 repos <- c("https://predictiveecology.r-universe.dev", getOption("repos"))
