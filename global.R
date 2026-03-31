@@ -60,6 +60,8 @@ out <- SpaDES.project::setupProject(
   ),
   times = list(start = 2011, end = 2040),
   options = list(reproducible.useMemoise = TRUE,
+                 reproducible.inputPaths = "~/data",
+                 "~/googledriveAuthentication.R",
                  spades.moduleCodeChecks = FALSE,
                  spades.allowInitDuringSimInit = TRUE),
   params = list(
@@ -89,29 +91,29 @@ out <- SpaDES.project::setupProject(
 
     Biomass_core = list(.plots = NA),
     Biomass_borealDataPrep = list(overrideAgeInFires = FALSE)
-  )#,
+  ),
 
-  # studyArea = {
-  #   sa <- prepInputs(
-  #     url = "https://sis.agr.gc.ca/cansis/nsdb/ecostrat/region/ecoregion_shp.zip",
-  #     destinationPath = "inputs"
-  #   )
-  #   sa <- sa[sa$REGION_NAM == "Thompson-Okanagan Plateau",]
-  #   sa <- sf::st_transform(sa, sf::st_crs(paste("+proj=lcc +lat_1=49 +lat_2=77 +lat_0=0 +lon_0=-95 +x_0=0 +y_0=0",
-  #                                               "+datum=NAD83 +units=m +no_defs +ellps=GRS80 +towgs84=0,0,0")))
-  #   sa <- sf::st_buffer(sa, 5000)
-  #   sa <- terra::vect(sa)
-  # },
-  # sppEquiv = {
-  #   spp <- LandR::speciesInStudyArea(studyArea = sa, dPath = "inputs", sppEquivCol = "LandR")
-  #   spp <- spp$speciesList
-  #   sppEquiv <- LandR::sppEquivalencies_CA[LandR %in% spp,]
-  #   sppEquiv <- sppEquiv[!LANDIS_traits == "",]
-  # },
-  # rasterToMatch = {
-  #   rtm <- terra::rast(studyArea, vals = 1, res = c(250, 250)) |>
-  #     terra::mask(mask = studyArea)
-  # }
+  studyArea = {
+    sa <- prepInputs(
+      url = "https://sis.agr.gc.ca/cansis/nsdb/ecostrat/region/ecoregion_shp.zip",
+      destinationPath = "inputs"
+    )
+    sa <- sa[sa$REGION_NAM == "Thompson-Okanagan Plateau",]
+    sa <- sf::st_transform(sa, sf::st_crs(paste("+proj=lcc +lat_1=49 +lat_2=77 +lat_0=0 +lon_0=-95 +x_0=0 +y_0=0",
+                                                "+datum=NAD83 +units=m +no_defs +ellps=GRS80 +towgs84=0,0,0")))
+    sa <- sf::st_buffer(sa, 5000)
+    sa <- terra::vect(sa)
+  },
+  sppEquiv = {
+    spp <- LandR::speciesInStudyArea(studyArea = sa, dPath = "inputs", sppEquivCol = "LandR")
+    spp <- spp$speciesList
+    sppEquiv <- LandR::sppEquivalencies_CA[LandR %in% spp,]
+    sppEquiv <- sppEquiv[!LANDIS_traits == "",]
+  },
+  rasterToMatch = {
+    rtm <- terra::rast(studyArea, vals = 1, res = c(250, 250)) |>
+      terra::mask(mask = studyArea)
+  }
 )
 
 #pkgload::load_all("~/git/LandR")
